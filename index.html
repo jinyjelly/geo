@@ -646,7 +646,7 @@ const BADGES = {
   b1: ['🐟', '기본 도형 마스터', '반직선 가오리 격파'], b2: ['🌊', '위치 관계 마스터', '평행 장어 형제 격파'], b3: ['🦀', '작도·합동 마스터', '작도 꽃게 격파'],
   b4: ['🐙', '도형 정복자', '심해 대왕문어 격파'], trainer: ['⚔️', '트레이너 킬러', '트레이너 5명 이기기'], rival: ['🔥', '라이벌 완승', '라이벌에게 3번 모두 이기기'], rare: ['✨', '희귀 헌터', '희귀 몬스터 잡기'], dex: ['📖', '도감 완성', '몬스터 도감 다 채우기'], c10: ['🔥', '콤보 장인', '10콤보 달성'], c20: ['⚡', '콤보 전설', '20콤보 달성'],
   nohit: ['🛡️', '무적', '피해 없이 보스 격파'], q100: ['📚', '백 문제 돌파', '정답 100개'], p5: ['🥚', '펫 수집가', '펫 5종 모으기'], lv10: ['⭐', '레벨 10', '레벨 10 달성'],
-  granny: ['📿', '친절한 이웃', '진주조개 할머니의 목걸이 찾아 드리기'], potion: ['📍', '바늘 배달부', '황금 컴퍼스 바늘 가져다주기'], safe: ['🔐', '금고 해커', '해양학자의 도형 금고 열기'], home: ['🏠', '집 탐험가', '네 집의 숨은 물건 모두 찾기'],
+  granny: ['📿', '친절한 이웃', '진주조개 할머니의 목걸이 찾아 드리기'], potion: ['📍', '바늘 배달부', '황금 컴퍼스 바늘 가져다주기'], safe: ['🔐', '금고 해커', '해양학자의 도형 금고 열기'], home: ['🏠', '집 탐험가', '여덟 집의 숨은 물건 모두 찾기'],
 };
 const CARDS = [
   { ic: '⚔️', n: '산호 창', d: '공격력 +5', f: () => S.atk += 5 },
@@ -980,7 +980,7 @@ async function showQR(pin) {
 }
 
 // ---------- 월드 맵 (걸어 다니는 모험) ----------
-const TS = 16, VW = 11, VH = 9, MAINW = 31, MW = 56, MH = 56, MAPV = 1;
+const TS = 16, VW = 11, VH = 9, MAINW = 31, MW = 68, MH = 56, MAPV = 2;
 const GATES = { 1: [8, 39], 2: [26, 25], 3: [15, 11], 4: [15, 5] };
 const SPAWN = { x: 15, y: 53, dir: 'up' };
 const ZONES = [
@@ -992,20 +992,28 @@ const ZONES = [
 const CAVE = { id: 5, y0: 13, y1: 37, name: '💎 해류 밑 비밀 진주 동굴', unit: 4, g: ['#3a3452', '#332d4a'], tall: '#24405e', tree: '#2a2540' };
 const ROOMS = [
   { id: 6, kind: 'work', name: '📐 자와 컴퍼스 공방', x0: 33, y0: 40, door: [4, 44], out: [4, 45], g: ['#e8dcc0', '#d8ccb0'], wall: '#f4f0e4', wall2: '#e0d8c4', mat: '#e07a5a', rug: '#3a6ad0',
-    T: ['000YkGkY000', 'YnpYoooYpnY', 'YoooooooooY', 'YJoooaoooLY', 'YdoooooooiY', 'YYYYoaoYYYY', '000YYEYY000'] },
+    T: ['000YkGkY000', 'YnpYoooYpnY', 'YooooooooKY', 'YJoooaoooLY', 'YdoooooooiY', 'YYYYoaoYYYY', '000YYEYY000'] },
   { id: 7, kind: 'home', name: '🐚 진주조개 할머니 댁', x0: 45, y0: 40, door: [26, 44], out: [26, 45], g: ['#f0c8d0', '#e4b8c4'], wall: '#fff0f4', wall2: '#f0d8e0', mat: '#e0a0c0', rug: '#e07a9a',
     T: ['YknkYYYknkY', 'YoooYYYoooY', 'YiogYYYUojY', 'YoooYYYoooY', 'YdooaaaoozY', 'YJoooaoooFY', 'YYYYYEYYYYY'] },
   { id: 8, kind: 'ship', name: '🚢 난파선 선장실', x0: 33, y0: 47, door: [4, 51], out: [4, 52], g: ['#a87a4a', '#986a3a'], wall: '#7a5a3a', wall2: '#6a4a2a', mat: '#8a5a2a', rug: '#c04a3a',
-    T: ['000YYkYY000', '000nooon000', '00pooooop00', 'YdoooooooFY', '0YjooaoogY0', '00YYoaoYY00', '0000YEY0000'] },
+    T: ['000YYkYY000', '000nooon000', '00pooooKp00', 'YdoooooooFY', '0YjooaoogY0', '00YYoaoYY00', '0000YEY0000'] },
   { id: 9, kind: 'dome', name: '🫧 거품 돔 연구소', x0: 45, y0: 47, door: [26, 51], out: [26, 52], g: ['#1a3a5a', '#163454'], wall: '#4a7a9a', wall2: '#3a6a8a', mat: '#5ac0e0', rug: '#2a9ac0',
     T: ['YknpnkY0000', 'YdooooY0000', 'YjooooYknGY', 'YYYYYooooOY', '0000YooooiY', '0000YaoooVY', '0000YEYYYYY'] },
+  { id: 11, kind: 'ship', cz: 2, name: '🐠 물고기 학교', x0: 33, y0: 2, door: [4, 30], out: [4, 31], g: ['#8ab8d0', '#7aa8c0'], wall: '#d0e8f4', wall2: '#b8d8ec', mat: '#f0a0b0', rug: '#e07a9a',
+    T: ['YYYYYYYYYYY', 'YknpkYkpnkY', 'YooooYooooY', 'YoJJoooJJoY', 'YoooooooooY', 'YdoooaoooKY', 'YYYYYEYYYYY'] },
+  { id: 12, kind: 'dome', cz: 2, name: '🦑 오징어 등대', x0: 45, y0: 2, door: [5, 34], out: [5, 35], g: ['#203a5a', '#1c3454'], wall: '#e09060', wall2: '#c87a4a', mat: '#e09060', rug: '#3a9ad0',
+    T: ['000YYYYY000', '000YoOoY000', '00YoooooY00', '0YioooooiY0', 'YdooaaaooKY', 'YjoooaoooFY', 'YYYYYEYYYYY'] },
+  { id: 13, kind: 'work', cz: 3, name: '🪸 산호 조각가의 작업실', x0: 57, y0: 2, door: [6, 14], out: [6, 15], g: ['#e8c8b8', '#dcb8a8'], wall: '#f8e8e0', wall2: '#ecd4c8', mat: '#d0605a', rug: '#e07a6a',
+    T: ['YYYYYYY0000', 'YkkGkkYYYYY', 'YoooooYnpnY', 'YLooooooooY', 'YoooJJoooKY', 'YjoooooiodY', 'YYYYYEYYYYY'] },
+  { id: 14, kind: 'home', cz: 3, name: '🐢 거북 할아버지의 동굴집', x0: 57, y0: 40, door: [24, 14], out: [24, 15], g: ['#b0c8a0', '#a0b890'], wall: '#e8f0dc', wall2: '#d0e0c0', mat: '#5a8a4a', rug: '#7aba6a',
+    T: ['YYYYYYYYYYY', 'YknpkkpnkkY', 'YoooooooooY', 'YJoooKoooUY', 'YYYYoooYYYY', '000YoaoY000', '000YYEYY000'] },
 ];
-ROOMS.forEach(r => { r.indoor = 1; r.unit = 0; r.inn = [r.x0 + 5, r.y0 + 5]; r.exit = [r.x0 + 5, r.y0 + 6]; });
+ROOMS.forEach(r => { r.indoor = 1; r.unit = 0; r.inn = [r.x0 + 5, r.y0 + 5]; r.exit = [r.x0 + 5, r.y0 + 6]; r.cz = r.cz || 1; });
 const VOIDZ = { id: 10, indoor: 1, kind: 'void', unit: 0, name: '', x0: -99, y0: -99, g: ['#000', '#000'] };
-const zoneAt = (y, x) => (x !== undefined && x >= 33 && y >= 40) ? (ROOMS.find(r => x >= r.x0 && x <= r.x0 + 10 && y >= r.y0 && y <= r.y0 + 6) || VOIDZ) : (x !== undefined && x >= 34 && y >= 13 && y <= 37) ? CAVE : ZONES.find(z => y >= z.y0 && y <= z.y1);
-const HOUSES = [{ x: 2, y: 42, w: 5, h: 3, roof: '#e07a5a', kind: 'shell' }, { x: 24, y: 42, w: 5, h: 3, roof: '#e0a0c0', kind: 'coral' }, { x: 2, y: 49, w: 5, h: 3, roof: '#8a5a2a', kind: 'boat' }, { x: 24, y: 49, w: 5, h: 3, roof: '#5ac0e0', kind: 'bubble' }];
+const zoneAt = (y, x) => (x !== undefined && x >= 33 && (y >= 40 || y <= 10)) ? (ROOMS.find(r => x >= r.x0 && x <= r.x0 + 10 && y >= r.y0 && y <= r.y0 + 6) || VOIDZ) : (x !== undefined && x >= 34 && y >= 13 && y <= 37) ? CAVE : ZONES.find(z => y >= z.y0 && y <= z.y1);
+const HOUSES = [{ x: 2, y: 42, w: 5, h: 3, roof: '#e07a5a', kind: 'shell' }, { x: 24, y: 42, w: 5, h: 3, roof: '#e0a0c0', kind: 'coral' }, { x: 2, y: 49, w: 5, h: 3, roof: '#8a5a2a', kind: 'boat' }, { x: 24, y: 49, w: 5, h: 3, roof: '#5ac0e0', kind: 'bubble' }, { x: 2, y: 28, w: 5, h: 3, roof: '#f0a0b0', kind: 'coral' }, { x: 3, y: 32, w: 5, h: 3, roof: '#e09060', kind: 'shell' }, { x: 4, y: 12, w: 5, h: 3, roof: '#7a5a3a', kind: 'boat' }, { x: 22, y: 12, w: 5, h: 3, roof: '#5ac0e0', kind: 'bubble' }];
 const TXT = {
-  village: ['🐚 <b>조개 마을 컴퍼스 광장</b>', '마을 한가운데 <b>컴퍼스 바늘 돌</b>을 중심으로 원 모양 길이 나 있어요. 컴퍼스로 그린 원이에요!', '가로로 곧게 뻗은 길은 <b>직선</b>, 비스듬히 엇갈린 두 길은 서로 만나 <b>맞꼭지각</b>을 만들어요.', '⚠️ 보스들은 물결 결계에 싸여 있어요. 그 지역에 숨겨진 <b>💎 바다 진주 3개</b>를 모아야 결계가 풀려요.', '🏠 마을 네 귀퉁이 집에 모두 들어갈 수 있어요. 문 앞에서 ▲!'],
+  village: ['🐚 <b>조개 마을 컴퍼스 광장</b>', '마을 한가운데 <b>컴퍼스 바늘 돌</b>을 중심으로 원 모양 길이 나 있어요. 컴퍼스로 그린 원이에요!', '가로로 곧게 뻗은 길은 <b>직선</b>, 비스듬히 엇갈린 두 길은 서로 만나 <b>맞꼭지각</b>을 만들어요.', '⚠️ 보스들은 물결 결계에 싸여 있어요. 그 지역에 숨겨진 <b>💎 바다 진주 5개</b>(바깥 3개 + 집 안 2개)를 모아야 결계가 풀려요.', '🏠 마을 네 귀퉁이 집에 모두 들어갈 수 있어요. 문 앞에서 ▲!'],
   ring: ['🧭 <b>컴퍼스 바늘 돌</b>', '이 돌에서 원 모양 길까지의 거리는 어디서나 같아요. 그게 바로 <b>원</b>!', '두 대각선 길이 만나서 생긴 마주 보는 각을 <b>맞꼭지각</b>이라고 해요. 크기가 서로 같아요.'],
   c1: ['📘 <b>기본 도형 안내판</b>', '직선 AB: 양쪽으로 끝없이 · 반직선 AB: A에서 시작해 B 쪽으로 끝없이 · 선분 AB: A부터 B까지', '예각 0°~90° · 직각 90° · 둔각 90°~180° · 평각 180°', '맞꼭지각의 크기는 같다! 이웃한 두 각의 합은 180°'],
   w1: ['⚠️ 이 위 협곡 입구를 <b>반직선 가오리</b>가 막고 있다!'],
@@ -1018,10 +1026,14 @@ const TXT = {
 };
 let SIGNS = {};
 const NPCS = [
-  { x: 17, y: 52, name: '조개 마을 촌장', look: { shirt: '#5ac0e0', hair: '#e8e8e8', style: 'cap', cap: '#e07a5a' }, talk: () => [`어서 오게, 젊은 잠수부 <b>${esc(S.name)}</b>!`, '심해 대왕문어가 왕국의 보물 <b>황금 컴퍼스와 눈금 없는 자</b>를 빼앗아 갔다네. 그 뒤로 바닷속 도시의 길과 집이 삐뚤빼뚤해지고 있어.', '평행 해류 협곡과 작도의 산호 미로를 지나 심해 궁전까지 가 주겠나?', '보스들은 물결 결계에 싸여 있네. 지역마다 숨겨진 <b>💎 바다 진주 3개</b>를 모아야 싸울 수 있지. 진주는 <b>거북 수호자</b>가 지키고 있다네.', '🎮 <b>방향키</b>로 이동, <b>A</b>로 말 걸기·조사하기, <b>START</b>로 메뉴!<br>마을 네 귀퉁이 집에도 들어가 보게.'] },
+  { x: 17, y: 52, name: '조개 마을 촌장', look: { shirt: '#5ac0e0', hair: '#e8e8e8', style: 'cap', cap: '#e07a5a' }, talk: () => [`어서 오게, 젊은 잠수부 <b>${esc(S.name)}</b>!`, '심해 대왕문어가 왕국의 보물 <b>황금 컴퍼스와 눈금 없는 자</b>를 빼앗아 갔다네. 그 뒤로 바닷속 도시의 길과 집이 삐뚤빼뚤해지고 있어.', '평행 해류 협곡과 작도의 산호 미로를 지나 심해 궁전까지 가 주겠나?', '보스들은 물결 결계에 싸여 있네. 지역마다 숨겨진 <b>💎 바다 진주 5개</b>(바깥 3개 + 집 안 2개)를 모아야 싸울 수 있지. 진주는 <b>거북 수호자</b>가 지키고 있다네.', '🎮 <b>방향키</b>로 이동, <b>A</b>로 말 걸기·조사하기, <b>START</b>로 메뉴!<br>마을 네 귀퉁이 집에도 들어가 보게.'] },
   { x: 14, y: 44, name: '펫 상인', look: { shirt: '#d08a2a', hair: '#5a3a1a' }, talk: () => ['바다 알 하나에 코인 100개! 어떤 펫이 나올까?'], act: () => petPage() },
   { x: 16, y: 44, name: '기록관', look: { shirt: '#4a7bd0', hair: '#2a2a2a', style: 'long' }, talk: () => ['틀린 문제는 전부 오답 노트에 기록해 두었어. 복습하고 출발하렴!'], act: () => notePage() },
   { x: 12, y: 48, name: '꼬마 잠수부', look: { shirt: '#e05a8a', hair: '#3a2a1a', style: 'pig' }, talk: () => ['광장의 두 대각선 길이 만나는 각, 위아래로 마주 보는 두 각은 크기가 같대! 맞꼭지각이래.', '마을 맨 왼쪽 끝이랑 오른쪽 끝에서 뭔가 반짝이는 걸 봤어! 진주인가?', '협곡으로 가는 길은 왼쪽 위로 뻗은 대각선 길 끝에 있어!'] },
+  { x: 36, y: 6, name: '물고기 선생님', look: { shirt: '#3a8ad0', hair: '#f0a0b0', style: 'long' }, talk: () => ['물고기 학교에 온 걸 환영해! 물고기들은 서로 평행하게 헤엄치는 연습을 한단다.', '평행한 두 직선은 아무리 늘여도 만나지 않아. 꼬인 위치와 헷갈리지 마!', '교실 구석에 <b>바다 진주</b>가 하나 있어.'] },
+  { x: 48, y: 5, name: '등대지기 오징어', look: { shirt: '#e09060', hair: '#ffe0f0', style: 'spiky' }, talk: () => ['등대 불빛은 한 점에서 한쪽으로 끝없이 뻗어 나가. 반직선이지!', '불빛 두 줄기 사이의 각이 90°보다 작으면 예각, 크면 둔각이야.', '등대 아래쪽 구석에 바다 진주가 있어.'] },
+  { x: 60, y: 5, name: '산호 조각가', look: { shirt: '#d0605a', hair: '#3a2a1a', style: 'cap', cap: '#f0e0b0' }, talk: () => ['나는 산호로 똑같은 삼각형 두 개를 조각하지. 세 변의 길이가 같으면 SSS 합동!', '두 변과 그 끼인각이 같으면 SAS 합동, 한 변과 양 끝 각이 같으면 ASA 합동이야.', '작업실 안쪽에 바다 진주가 있어.'] },
+  { x: 64, y: 42, name: '거북 할아버지', look: { shirt: '#5a8a4a', hair: '#e8e8e8', style: 'cap', cap: '#7a5a3a' }, talk: () => ['허허, 내 등딱지 무늬는 육각형이란다.', '작도할 때는 눈금 없는 자와 컴퍼스만 쓰지. 각도기는 반칙이야!', '동굴집 한가운데 바다 진주가 있다네.'] },
   { x: 40, y: 43, name: '공방 장인', look: { shirt: '#e07a5a', hair: '#3a2a1a', style: 'short' }, talk: () => potionTalk() },
   { x: 47, y: 43, name: '진주조개 할머니', look: { shirt: '#e0a0c0', hair: '#f0f0f0', style: 'long' }, talk: () => grannyTalk() },
   { x: 39, y: 50, name: '난파선 선장', look: { shirt: '#2a3a6a', hair: '#8a8a8a', style: 'cap', cap: '#2a2a2a' }, talk: () => profTalk() },
@@ -1108,7 +1120,7 @@ function buildMap() {
   rect(2, 45, 6, 2, '.'); rect(23, 45, 6, 2, '.'); rect(2, 52, 7, 2, '.'); rect(22, 52, 7, 2, '.');
   for (let y = 41; y <= 53; y++) for (let x = 2; x <= 28; x++) if (g[y][x] === '.' && rnd() < .08) set(x, y, 'f');
   set(1, 47, 'K'); set(29, 47, 'K'); set(24, 40, 'K'); set(1, 53, 'X'); set(29, 53, 'X'); set(24, 54, 'X');
-  for (const h of HOUSES) rect(h.x, h.y, h.w, h.h, 'H');
+  for (const h of HOUSES) rect(h.x, h.y, h.w, h.h, 'H'); 
   sign(13, 46, 'ring'); sign(18, 46, 'village'); sign(10, 40, 'w1'); sign(7, 40, 'c1');
 
   rect(0, MH - 1, MAINW, 1, 'T'); rect(0, 0, 1, MH, 'T'); rect(MAINW - 1, 0, 1, MH, 'T'); rect(0, 0, 1, 11, 'C'); rect(MAINW - 1, 0, 1, 11, 'C');
@@ -1131,7 +1143,7 @@ function buildMap() {
   }
   for (let x = 31; x <= 34; x++) set(x, 37, 'q'); set(35, 37, 'v'); set(30, 37, 'Q');
   // ---- 집 안 4채 (지도 오른쪽 아래) ----
-  rect(33, 40, MW - 33, MH - 40, '0');
+  rect(33, 40, MW - 33, MH - 40, '0'); rect(33, 0, MW - 33, 11, '0');
   for (const r of ROOMS) { r.T.forEach((row, dy) => [...row].forEach((c, dx) => set(r.x0 + dx, r.y0 + dy, c))); set(r.door[0], r.door[1], 'D'); }
   for (const id in GATES) { const [x, y] = GATES[id]; set(x, y, id == 4 ? '=' : '.'); }
   for (const n of NPCS) set(n.x, n.y, g[n.y][n.x] === '=' ? '=' : g[n.y][n.x] === 'o' ? 'o' : '.');
@@ -1169,7 +1181,7 @@ function pickTrainers(g, rnd) {
     for (let y = y0; y <= y1; y++) for (let x = x0; x <= x1; x++) {
       if (blockedT(x, y)) continue;
       if (Object.values(GATES).some(([gx, gy]) => Math.abs(gx - x) + Math.abs(gy - y) < 4)) continue;
-      if ([[1, 0], [-1, 0], [0, 1], [0, -1]].some(([a, b]) => { const t = g[y + b] && g[y + b][x + a]; return t && 'SXKQbDZ'.includes(t); })) continue;
+      if ([[1, 0], [-1, 0], [0, 1], [0, -1]].some(([a, b]) => { const t = g[y + b] && g[y + b][x + a]; return t && 'SXKQbDZH'.includes(t); })) continue;
       if (NPCS.some(n => Math.abs(n.x - x) + Math.abs(n.y - y) < 3)) continue;
       const ds = dirs.filter(d => { const [a, b] = DIRS[d]; for (let k = 1; k <= 3; k++) if (blockedT(x + a * k, y + b * k)) return false; return true; });
       if (ds.length) cand.push([x, y, ds[Math.floor(rnd() * ds.length)]]);
@@ -1318,11 +1330,13 @@ function startWild(kind, opt = {}) {
     exp: m.elite ? 40 : rare === 2 ? 90 : rare ? 50 : 14 + unit * 4, coins: m.elite ? 40 : rare === 2 ? 150 : rare ? 70 : 10 + unit * 4,
     intro: m.elite ? '💎 진주를 지키는 거북 수호자가 깨어났다!' : rare ? `✨ 희귀 몬스터 ${m.name}${josa(m.name, '이', '가')} 나타났다!` : `앗! ${m.name}${josa(m.name, '이', '가')} 튀어나왔다!` });
 }
-const crystalsIn = zid => (S.crystals || []).filter(k => { const [x, y] = k.split(',').map(Number); return zoneAt(y, x).id === zid; }).length;
-function updCry() { const el = $('#wcry'); if (!el || !W_) return; const z = zoneAt(W_.y, W_.x); if (z.id >= 1 && z.id <= 3 && !S.cleared[z.id]) { el.textContent = `💎 ${crystalsIn(z.id)}/3`; el.style.display = ''; } else el.style.display = 'none'; }
+const czOf = (y, x) => { const z = zoneAt(y, x); return z.indoor ? z.cz : z.id; };
+const NEED = 5;
+const crystalsIn = zid => (S.crystals || []).filter(k => { const [x, y] = k.split(',').map(Number); return czOf(y, x) === zid; }).length;
+function updCry() { const el = $('#wcry'); if (!el || !W_) return; const zz = zoneAt(W_.y, W_.x), z = { id: zz.indoor ? zz.cz : zz.id }; if (z.id >= 1 && z.id <= 3 && !S.cleared[z.id]) { el.textContent = `💎 ${crystalsIn(z.id)}/${NEED}`; el.style.display = ''; } else el.style.display = 'none'; }
 function crystalTalk(x, y) {
   const k = x + ',' + y; if (S.crystals.includes(k)) return say('', ['텅 빈 받침대다. 수정은 이미 가져갔다.']);
-  say('', ['💎 조개 위에서 <b>바다 진주</b>가 빛나고 있다!', '앗, <b>거북 수호자</b>가 깨어났다!'], () => { const z = zoneAt(y, x); W_.dlg = { pages: [] }; $('#scr').classList.add('enc'); SND.stop(); SND.play('enc'); setTimeout(() => startWild('guard', { unit: z.unit, crystal: k }), 750); });
+  say('', ['💎 조개 위에서 <b>바다 진주</b>가 빛나고 있다!', '앗, <b>거북 수호자</b>가 깨어났다!'], () => { const z = zoneAt(y, x); W_.dlg = { pages: [] }; $('#scr').classList.add('enc'); SND.stop(); SND.play('enc'); setTimeout(() => startWild('guard', { unit: z.indoor ? z.cz : z.unit, crystal: k }), 750); });
 }
 function press(k) {
   if (!W_ || !document.getElementById('cv')) return;
@@ -1345,7 +1359,7 @@ function say(who, pages, then) { SND.play('talk'); W_.held = null; W_.dlg = { pa
 function showPage() { const d = W_.dlg, w = $('#dwho'); $('#dlg').hidden = false; w.textContent = d.who || ''; w.style.display = d.who ? '' : 'none'; $('#dtx').innerHTML = d.pages[0]; }
 function advance() { SND.play('talk'); const d = W_.dlg; d.pages.shift(); if (d.pages.length) return showPage(); W_.dlg = null; $('#dlg').hidden = true; if (d.then) d.then(); }
 function bossTalk(b) {
-  if (b.id <= 3 && crystalsIn(b.id) < 3) return say(b.name, [`“${b.intro}”`, `🔒 ${b.name}${josa(b.name, '은', '는')} 결계에 싸여 있어서 공격할 수 없다!`, `이 지역에 숨겨진 <b>💎 바다 진주 3개</b>를 모아 와야 결계가 풀려. (지금 <b>${crystalsIn(b.id)}/3</b>)`, '수정은 길 끝이나 들판 구석에서 반짝이고 있어. 길을 잃으면 START → 🗺️ 지도!']);
+  if (b.id <= 3 && crystalsIn(b.id) < NEED) return say(b.name, [`“${b.intro}”`, `🔒 ${b.name}${josa(b.name, '은', '는')} 결계에 싸여 있어서 공격할 수 없다!`, `이 지역에 숨겨진 <b>💎 바다 진주 5개</b>(바깥 3개 + 집 안 2개)를 모아 와야 결계가 풀려. (지금 <b>${crystalsIn(b.id)}/${NEED}</b>)`, '수정은 길 끝이나 들판 구석에서 반짝이고 있어. 길을 잃으면 START → 🗺️ 지도!']);
   say(b.name, [`“${b.intro}”`], async () => { if (await ask(`<b>${b.name}</b>에게 도전할까요?<br><span style="font-size:13px;color:var(--sub)">${b.d} · HP ${b.hp}</span>`, '⚔️ 도전!', '나중에')) battle(b); });
 }
 
@@ -1393,7 +1407,7 @@ function draw() {
   const meZ = zoneAt(W_.y, W_.x);
   for (const n of NPCS) if (meZ.indoor ? zoneAt(n.y, n.x) === meZ : !zoneAt(n.y, n.x).indoor) ents.push({ y: n.y * TS, f: () => person(ctx, n.x * TS - camX, n.y * TS - camY, n.look, 'down', 0) });
   for (const b of BOSSES) if (!S.cleared[b.id]) { const [bx, by] = GATES[b.id]; ents.push({ y: by * TS, f: () => { const bob = Math.round(Math.sin(W_.frame / 280 + b.id) * 1.5); ctx.imageSmoothingEnabled = true; ctx.drawImage(svgImg(b.svg), bx * TS - camX - 10, by * TS - camY - 18 + bob, 36, 33); ctx.imageSmoothingEnabled = false;
-      if (b.id <= 3 && crystalsIn(b.id) < 3) { const a = .35 + .2 * Math.sin(W_.frame / 300); ctx.strokeStyle = `rgba(190,120,255,${a + .3})`; ctx.fillStyle = `rgba(170,110,255,${a * .5})`; ctx.lineWidth = 1.5; ctx.beginPath(); ctx.arc(bx * TS - camX + 8, by * TS - camY - 2, 17, 0, Math.PI * 2); ctx.fill(); ctx.stroke(); } } }); }
+      if (b.id <= 3 && crystalsIn(b.id) < NEED) { const a = .35 + .2 * Math.sin(W_.frame / 300); ctx.strokeStyle = `rgba(190,120,255,${a + .3})`; ctx.fillStyle = `rgba(170,110,255,${a * .5})`; ctx.lineWidth = 1.5; ctx.beginPath(); ctx.arc(bx * TS - camX + 8, by * TS - camY - 2, 17, 0, Math.PI * 2); ctx.fill(); ctx.stroke(); } } }); }
   const now = performance.now();
   const bubble = (sx, sy) => { ctx.fillStyle = '#fff'; ctx.fillRect(sx + 4, sy - 13, 9, 11); ctx.fillStyle = '#222'; ctx.fillRect(sx + 4, sy - 13, 9, 1); ctx.fillRect(sx + 4, sy - 3, 9, 1); ctx.fillRect(sx + 3, sy - 12, 1, 9); ctx.fillRect(sx + 13, sy - 12, 1, 9); ctx.fillStyle = '#e0233a'; ctx.fillRect(sx + 7, sy - 11, 3, 5); ctx.fillRect(sx + 7, sy - 5, 3, 2); };
   const entPos = e => { if (!e.mv) return [e.x * TS, e.y * TS]; const k = Math.min(1, (now - e.mv.t0) / 170); return [(e.mv.fx + (e.x - e.mv.fx) * k) * TS, (e.mv.fy + (e.y - e.mv.fy) * k) * TS]; };
@@ -1514,6 +1528,10 @@ function drawIndoor(R, t, x, y, z, h) {
       R((S.house && S.house.safe) ? '#5ff27a' : (Math.floor(f / 500) % 2 ? '#ff5d6c' : '#7a2a30'), 11, 3, 1, 1); R('#8a96b0', 11, 8, 1, 3); break;
     case 'F': floor(); R('#00000030', 3, 14, 10, 2); R('#6a4a2a', 7, 10, 2, 5); R('#6a4a2a', 4, 13, 8, 2); R('#3a8ad0', 3, 1, 10, 10); R('#5ab05a', 5, 3, 3, 3); R('#5ab05a', 9, 6, 2, 3); R('#e8d8a0', 2, 5, 12, 1); R('#e8d8a0', 7, 0, 1, 11); break;
     case 'z': floor(); R('#00000030', 1, 14, 14, 2); R('#6b4423', 1, 1, 14, 14); R('#e8d8b0', 2, 2, 12, 5); R('#e8d8b0', 2, 9, 12, 5); R('#c86a3a', 3, 3, 3, 4); R('#3a8ad0', 9, 3, 3, 4); R('#e0c070', 5, 10, 4, 3); break;
+    case 'K': { floor(); const got = S.crystals && S.crystals.includes(x + ',' + y), c = { 1: '#5cf09a', 2: '#7aa8ff', 3: '#ffad5c' }[z.cz] || '#c08cff';
+      R('#00000035', 3, 14, 10, 2); R('#8a8aa2', 4, 11, 8, 3); R('#6a6a82', 3, 13, 10, 2);
+      if (!got) { const b = Math.round(Math.sin(f / 250 + x)); R(c + '50', 3, b, 10, 11); R(c, 7, 1 + b, 2, 1); R(c, 6, 2 + b, 4, 1); R(c, 5, 3 + b, 6, 4); R(c, 6, 7 + b, 4, 1); R(c, 7, 8 + b, 2, 1); R('#ffffff', 6, 3 + b, 1, 2); }
+      break; }
     default: floor();
   }
 }
@@ -1605,6 +1623,29 @@ defS(3, [[7, 2]], { id: 'd_shelf', lines: ['📚 표본 선반. 소라 껍데기
 defS(3, [[8, 2], [9, 2]], { id: 'd_board', lines: ['📝 칠판: "평행선 <i>l</i> ∥ <i>m</i>에서 동위각 = 동위각, 엇각 = 엇각. 같은 쪽 안쪽 두 각의 합은 180°"'], reward: 'hint' });
 defS(3, [[9, 3]], { id: 'd_scope', lines: ['🔬 현미경. 플랑크톤 껍데기가 정삼각형, 정육각형 모양이다! 그 옆에 동전이 있다.'], reward: 40 });
 defS(3, [[9, 4]], { id: 'd_lamp', lines: ['💡 거품 등. 아래에서 동전을 찾았다!'], reward: 20 });
+defS(4, [[1, 1], [4, 1], [6, 1], [9, 1]], { id: 'f_shelf', lines: ['📚 교과서 「바닷속 위치 관계」: 한 평면 위의 두 직선은 한 점에서 만나거나, 평행하거나, 일치한다.'], reward: 'hint' });
+defS(4, [[2, 1], [8, 1]], { id: 'f_win', lines: ['🪟 창밖으로 물고기 떼가 나란히 헤엄친다. 평행선 같다!'], reward: 20 });
+defS(4, [[3, 1], [7, 1]], { id: 'f_photo', lines: ['🖼️ 그림: 평행선 두 줄을 비스듬한 선이 가로지르고, 같은 위치의 각에 같은 색이 칠해져 있다. 동위각!'], reward: 20 });
+defS(4, [[2, 3], [3, 3]], { id: 'f_desk1', lines: ['📝 책상 위 쪽지: "평행선에서 엇각의 크기는 같다." 쪽지 밑에 동전!'], reward: 40 });
+defS(4, [[7, 3], [8, 3]], { id: 'f_desk2', lines: ['📝 다른 책상: "정육면체에서 한 모서리와 꼬인 위치에 있는 모서리는 4개"'], reward: 'hint' });
+defS(4, [[1, 5]], { id: 'f_drawer', lines: ['🗄️ 교실 서랍. 분필과 동전!'], reward: 30 });
+defS(5, [[5, 1]], { id: 'l_lamp', lines: ['🔦 등대 렌즈. 빛줄기가 한 점에서 뻗어 나간다. 반직선 PQ!'], reward: 'hint' });
+defS(5, [[2, 3], [8, 3]], { id: 'l_candle', lines: ['🕯️ 비상 촛불. 아래에서 동전을 찾았다!'], reward: 20 });
+defS(5, [[1, 4]], { id: 'l_drawer', lines: ['🗄️ 등대 일지 서랍: "두 불빛이 만나 생긴 맞꼭지각은 크기가 같다." 그리고 동전!'], reward: 30 });
+defS(5, [[1, 5]], { id: 'l_plant', lines: ['🪸 산호 화분. 옆에 동전이 있다!'], reward: 20 });
+defS(5, [[9, 5]], { id: 'l_globe', lines: ['🌐 바다 지구본. 받침 아래에 동전이 있다!'], reward: 30 });
+defS(6, [[1, 1], [2, 1], [4, 1], [5, 1]], { id: 'c_shelf', lines: ['📚 조각 도안집: "삼각형이 하나로 정해지는 경우 — 세 변 / 두 변과 끼인각 / 한 변과 양 끝 각"'], reward: 'hint' });
+defS(6, [[3, 1]], { id: 'c_board', lines: ['📋 작업 게시판: "가장 긴 변 < 나머지 두 변의 합이어야 삼각형이 된다" — 3, 4, 8은 안 돼!'], reward: 30 });
+defS(6, [[7, 2], [9, 2]], { id: 'c_win', lines: ['🪟 창밖으로 산호 미로의 삼각형 길이 보인다.'], reward: 20 });
+defS(6, [[8, 2]], { id: 'c_photo', lines: ['🖼️ 똑같은 산호 조각 두 개의 사진. "△ABC ≡ △DEF" 대응점 순서대로!'], reward: 20 });
+defS(6, [[1, 3]], { id: 'c_bench', lines: ['🧭 조각대 위 컴퍼스. 같은 반지름으로 원 두 개를 그려 크기가 같은 각을 옮긴 흔적이 있다.', '조각대 아래 동전도 있다!'], reward: 40 });
+defS(6, [[4, 4], [5, 4]], { id: 'c_table', lines: ['🪸 작업대 위 산호 삼각형 두 개. 포개어 보니 완전히 겹친다. 합동!'], reward: 30 });
+defS(6, [[9, 5]], { id: 'c_drawer', lines: ['🗄️ 조각가 서랍. 끌과 동전!'], reward: 30 });
+defS(7, [[1, 1], [4, 1], [5, 1], [8, 1], [9, 1]], { id: 't_shelf', lines: ['📚 거북 할아버지의 일기: "작도란 눈금 없는 자와 컴퍼스만으로 도형을 그리는 것."'], reward: 'hint' });
+defS(7, [[2, 1], [7, 1]], { id: 't_win', lines: ['🪟 동굴 창밖으로 해초가 흔들린다.'], reward: 20 });
+defS(7, [[3, 1], [6, 1]], { id: 't_photo', lines: ['🖼️ 젊은 시절 할아버지가 마름모 궁전 앞에서 찍은 사진.'], reward: 20 });
+defS(7, [[1, 3]], { id: 't_table', lines: ['🍵 찻상 위 쪽지: "길이가 같은 선분의 작도: 직선 긋기 → 길이 재기 → 옮기기" 그리고 동전!'], reward: 40 });
+defS(7, [[9, 3]], { id: 't_jar', lines: ['🏺 해초 차 항아리. 옆에 동전이 있다!'], reward: 30 });
 const SEARCH_IDS = [...new Set(Object.values(SEARCH).map(o => o.id))];
 
 function searchObj(k) {
@@ -1616,7 +1657,7 @@ function searchObj(k) {
     H.found.push(o.id);
     if (o.reward === 'hint') { S.hints++; pages.push('💡 <b>힌트 두루마리</b>를 얻었다! (힌트 +1)'); }
     else if (o.reward > 0) { S.coins += o.reward; pages.push(`💰 코인 <b>${o.reward}개</b>를 얻었다!`); }
-    if (SEARCH_IDS.every(id => H.found.includes(id))) { badge('home'); pages.push('🏠 네 집의 숨은 물건을 모두 찾았다!'); }
+    if (SEARCH_IDS.every(id => H.found.includes(id))) { badge('home'); pages.push('🏠 여덟 집의 숨은 물건을 모두 찾았다!'); }
     SND.play('coin'); const wc = $('#wcoin'); if (wc) wc.textContent = `💰 ${S.coins}`;
   }
   save(); say('', pages);
@@ -1960,8 +2001,8 @@ function win() {
     const extra = []; S.dex = S.dex || []; S.crystals = S.crystals || [];
     if (b.kind && !b.trainer && !b.rival && !S.dex.includes(b.kind)) { S.dex.push(b.kind); extra.push(`📖 도감에 <b>${b.name}</b>${josa(b.name, '이', '가')} 등록됐어요! (${S.dex.length}/${Object.keys(MON).length})`); }
     if (b.rare) badge('rare'); if (S.dex.length >= Object.keys(MON).length) badge('dex');
-    if (b.crystal && !S.crystals.includes(b.crystal)) { S.crystals.push(b.crystal); const [cx, cy] = b.crystal.split(',').map(Number), zid = zoneAt(cy, cx).id, n = crystalsIn(zid);
-      extra.push(`💎 <b>바다 진주</b>를 얻었다! (이 지역 ${n}/3)`); if (n >= 3) extra.push(`🔓 ${BOSSES[zid - 1].name}의 결계가 풀렸다! 이제 도전할 수 있어요.`); }
+    if (b.crystal && !S.crystals.includes(b.crystal)) { S.crystals.push(b.crystal); const [cx, cy] = b.crystal.split(',').map(Number), zid = czOf(cy, cx), n = crystalsIn(zid);
+      extra.push(`💎 <b>바다 진주</b>를 얻었다! (이 지역 ${n}/${NEED})`); if (n >= NEED) extra.push(`🔓 ${BOSSES[zid - 1].name}의 결계가 풀렸다! 이제 도전할 수 있어요.`); }
     if (b.trainer && !S.beaten.includes(b.trainer)) { S.beaten.push(b.trainer); extra.push(`🗨️ ${b.trName}: “${b.trLose}”`); if (S.beaten.length >= 5) badge('trainer'); }
     if (b.rival) { S.rival = S.rival || {}; S.rival[b.rival] = 'win'; extra.push(`🗨️ ${S.rivalName}: “윽… 졌다! 다음엔 꼭 이길 거야!”`); if ([2, 3, 4].every(k => S.rival[k] === 'win')) badge('rival'); }
     if (b.rare === 2 && Math.random() < .3) { const pp = pick(PETS.filter(x => x.r === '전설')); if (!S.pets.includes(pp.id)) { S.pets.push(pp.id); extra.push(`🎁 황금 가오리가 남긴 알에서 <b>[전설] ${pp.e} ${pp.n}</b>이 태어났다!`); } }
